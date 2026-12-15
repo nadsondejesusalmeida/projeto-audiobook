@@ -34,8 +34,12 @@
 	
 	<link rel="canonical" href="https://nadsondejesusalmeida.github.io/projeto-audiobook/" />
 
-	<!-- Estilo -->
+	<!-- Estilos -->
+	<link rel="stylesheet" href="/assets/styles/root.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/style.css" type="text/css" media="all" />
 	<link rel="stylesheet" href="style.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/assets/styles/components/global-sidebar.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/assets/styles/components/global-footer.css" type="text/css" media="all" />
 
 	<!-- Scripts -->
 	<script type="application/ld+json">
@@ -50,8 +54,15 @@
 		}
 	</script>
 	<script src="script.js" defer></script>
+	<script src="/assets/scripts/theme.js" type="module"></script>
+	<script src="/assets/scripts/ui/global-sidebar.js" defer></script>
+	<script src="/assets/scripts/ui/global-footer.js" defer></script>
 </head>
 <body>
+	<header>
+		<button type="button" id="global-sidebar-open-button"></button>
+	</header>
+	
 	<div class="application-container">
 		<audio src="audios/1.mp3" id="audio-chapter"></audio>
 		<div>
@@ -91,5 +102,7 @@
 			</div>
 		</div>
 	</div>
+
+	<button type="button" id="theme-color-button" class="default"></button>
 </body>
 </html>

@@ -1,26 +1,40 @@
-@charset 'UTF-8';
-
-* {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+body {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	background-image: linear-gradient(to bottom, #59B626, #32740E);
+	color: var(--primary-text-color);
 }
 
-body {
-	font-family: Arial, Helvetica, sans-serif;
-	width: 100vw;
-	min-height: 100dvh;
+header {
+	width: 100%;
+	height: 40px;
+	background-color: #32740E;
+	color: var(--primary-text-color);
+}
+
+header #global-sidebar-open-button {
+	font-size: 1.5em;
+	width: 40px;
+	height: 100%;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	background-image: linear-gradient(to bottom, #59B626, #32740E);
-	color: #FFFFFF;
+	background-color: transparent;
+	color: inherit;
+	border: none;
+	cursor: pointer;
 }
 
 .application-container {
+	width: 80%;
+	max-width: 350px;
 	display: flex;
 	flex-direction: column;
+	justify-content: center;
 	align-items: center;
+	flex: 1;
 }
 
 #audio-information {
@@ -84,7 +98,7 @@ body {
 #audio-progress {
 	width: 100%;
 	height: 5px;
-	background-image: linear-gradient(to right, #FFFFFF 0%, #757575 0%);
+	background-image: linear-gradient(to right, var(--primary-text-color) 0%, #757575 0%);
 	border-radius: 15px;
 }
 
@@ -101,14 +115,14 @@ body {
 #audio-progress::-webkit-slider-thumb {
 	width: 15px;
 	height: 15px;
-	background-color: #FFFFFF;
+	background-color: var(--primary-text-color);
 	border-radius: 50%;
 }
 
 #audio-progress::-moz-range-thumb {
 	width: 15px;
 	height: 15px;
-	background-color: #FFFFFF;
+	background-color: var(--primary-text-color);
 	border: none;
 	border-radius: 50%;
 }

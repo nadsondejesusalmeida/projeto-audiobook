@@ -97,11 +97,11 @@ audioChapter.addEventListener('loadedmetadata', () => {
 audioChapter.addEventListener('timeupdate', () => {
 	audioProgress.value = audioChapter.currentTime;
 	currentTime.textContent = formatTime(audioChapter.currentTime);
-	audioProgress.style.backgroundImage = setRangeColor('to right', '#FFFFFF', '#757575', audioChapter.currentTime * durationValue);
+	audioProgress.style.backgroundImage = setRangeColor('to right', 'var(--primary-text-color)', '#757575', audioChapter.currentTime * durationValue);
 });
 
 audioProgress.addEventListener('input', () => {
 	audioChapter.currentTime = audioProgress.value;
 	currentTime.textContent = formatTime(audioChapter.currentTime);
-	audioProgress.style.backgroundImage = setRangeColor('to right', '#FFFFFF', '#757575', audioChapter.currentTime * durationValue);
+	audioProgress.style.backgroundImage = setRangeColor('to right', 'var(--primary-text-color)', '#757575', audioChapter.currentTime * durationValue);
 });
