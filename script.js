@@ -85,16 +85,22 @@ const previousChapter = () => {
 	});
 }
 
+const processMetadata = () => {
+	audioProgress.max = audioChapter.duration;
+	durationTime.textContent = formatTime(audioChapter.duration);
+	durationValue = 100 / audioChapter.duration;
+}
+
 playPauseButton.addEventListener('click', playOrPauseTrack);
 nextChapterButton.addEventListener('click', nextChapter);
 previousChapterButton.addEventListener('click', previousChapter);
 audioChapter.addEventListener('ended', nextChapter);
 
-audioChapter.addEventListener('loadedmetadata', () => {
-	audioProgress.max = audioChapter.duration;
-	durationTime.textContent = formatTime(audioChapter.duration);
-	durationValue = 100 / audioChapter.duration;
-});
+if (audioChapter.readyState >= 1) {
+	processMetadata();
+} else {
+	audioChapter.addEventListener('loadedmetadata', processMetadata);
+}
 
 audioChapter.addEventListener('timeupdate', () => {
 	audioProgress.value = audioChapter.currentTime;
