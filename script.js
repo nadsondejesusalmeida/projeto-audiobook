@@ -1,3 +1,5 @@
+import { initGlobalSidebar, initGlobalFooter } from '/assets/scripts/index.js';
+
 const playPauseButton = document.querySelector('#play-pause');
 const audioChapter = document.querySelector('#audio-chapter');
 const chapter = document.querySelector('#chapter');
@@ -12,30 +14,30 @@ let isPlaying = false;
 let chapterNumber = 1;
 let durationValue;
 
-function formatTime(seconds) {
+const formatTime = (seconds) => {
 	const minutes = Math.floor(seconds / 60);
 	const secs = Math.floor(seconds % 60);
 	
 	return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-function setRangeColor(direction, firstColor, secondColor, value) {
+const setRangeColor = (direction, firstColor, secondColor, value) => {
 	return `linear-gradient(${direction}, ${firstColor} ${value}%, ${secondColor} ${value}%)`;
 }
 
-function playTrack() {
+const playTrack = () => {
 	audioChapter.play();
 	isPlaying = true;
 	playPauseButton.classList.add('playing-audio');
 }
 
-function pauseTrack() {
+const pauseTrack = () => {
 	audioChapter.pause();
 	isPlaying = false;
 	playPauseButton.classList.remove('playing-audio');
 }
 
-function playOrPauseTrack() {
+const playOrPauseTrack = () => {
 	if (isPlaying) {
 		pauseTrack();
 	} else {
@@ -43,7 +45,7 @@ function playOrPauseTrack() {
 	}
 }
 
-function nextChapter() {
+const nextChapter = () => {
 	pauseTrack();
 	
 	if (chapterNumber < numberOfChapters) {
@@ -63,7 +65,7 @@ function nextChapter() {
 	});
 }
 
-function previousChapter() {
+const previousChapter = () => {
 	pauseTrack();
 	
 	if (chapterNumber > 1) {
@@ -105,3 +107,6 @@ audioProgress.addEventListener('input', () => {
 	currentTime.textContent = formatTime(audioChapter.currentTime);
 	audioProgress.style.backgroundImage = setRangeColor('to right', 'var(--primary-text-color)', '#757575', audioChapter.currentTime * durationValue);
 });
+
+initGlobalSidebar();
+initGlobalFooter();
