@@ -1,4 +1,8 @@
-import { initGlobalSidebar, initGlobalFooter } from '/assets/scripts/index.js';
+import {
+	initTheme,
+	initGlobalSidebar,
+	initGlobalFooter
+} from '/assets/scripts/index.js';
 
 const playPauseButton = document.querySelector('#play-pause');
 const audioChapter = document.querySelector('#audio-chapter');
@@ -114,5 +118,6 @@ audioProgress.addEventListener('input', () => {
 	audioProgress.style.backgroundImage = setRangeColor('to right', 'var(--primary-text-color)', '#757575', audioChapter.currentTime * durationValue);
 });
 
+initTheme();
 initGlobalSidebar();
 initGlobalFooter();
