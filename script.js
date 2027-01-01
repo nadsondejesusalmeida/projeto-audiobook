@@ -1,5 +1,5 @@
 import {
-	initTheme,
+	setupTheme,
 	initGlobalSidebar,
 	initGlobalFooter
 } from '/assets/scripts/index.js';
@@ -118,6 +118,6 @@ audioProgress.addEventListener('input', () => {
 	audioProgress.style.backgroundImage = setRangeColor('to right', 'var(--primary-text-color)', '#757575', audioChapter.currentTime * durationValue);
 });
 
-initTheme();
+setupTheme();
 initGlobalSidebar();
 initGlobalFooter();
